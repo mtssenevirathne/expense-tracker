@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpendWise - Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+
+    <header>
+      <div>
+        <h1>💜 SpendWise</h1>
+        <p>Take control of your money.</p>
+      </div>
+      <span class="date" id="today"></span>
+    </header>
+
+    <section class="summary">
+      <article class="summary-card balance">
+        <span>Total Balance</span>
+        <h2 id="balance">€0.00</h2>
+      </article>
+
+      <article class="summary-card income">
+        <span>Total Income</span>
+        <h2 id="income">€0.00</h2>
+      </article>
+
+      <article class="summary-card expense">
+        <span>Total Expenses</span>
+        <h2 id="expense">€0.00</h2>
+      </article>
+    </section>
+
+    <section class="form-card">
+      <h2>Add Transaction</h2>
+
+      <form id="transaction-form">
+        <label for="description">Description</label>
+        <input
+          type="text"
+          id="description"
+          placeholder="e.g. Grocery shopping"
+          maxlength="60"
+          required
+        >
+
+        <label for="amount">Amount (€)</label>
+        <input
+          type="number"
+          id="amount"
+          placeholder="Enter amount"
+          min="0.01"
+          step="0.01"
+          required
+        >
+
+        <label for="type">Transaction Type</label>
+        <select id="type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Bills">Bills</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Health">Health</option>
+          <option value="Salary">Salary</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="transaction-date">Date</label>
+        <input type="date" id="transaction-date" required>
+
+        <button type="submit" class="add-button">
+          + Add Transaction
+        </button>
+      </form>
+    </section>
+
+    <section class="transactions-card">
+      <div class="section-heading">
+        <h2>Transactions</h2>
+
+        <select id="filter">
+          <option value="all">All</option>
+          <option value="income">Income</option>
+          <option value="expense">Expenses</option>
+        </select>
+      </div>
+
+      <div id="transaction-list"></div>
+      <p id="empty-message">No transactions yet. Add your first one!</p>
+    </section>
+
+    <section class="chart-card">
+      <h2>Monthly Expense Summary</h2>
+      <div id="monthly-chart" class="chart"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
